@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ハートフォト｜公開デモ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/heart-photo-favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/heart-photo-touch.png">
+</head>
+<body>
+  <header>
+    <strong class="brand"><img src="brand/heart-photo-logo.png" alt="Heart Photo（ハートフォト）" width="720" height="240"></strong>
+    <small>公開デモ</small>
+  </header>
+  <nav aria-label="デモ画面の切り替え" id="nav"></nav>
+  <main>
+    <p class="public-demo-note">各画面を架空データでお試しいただけます。操作結果はこのブラウザに保存されます。実際の氏名や連絡先は入力しないでください。</p>
+    <h1 id="title"></h1>
+    <div id="content" data-public-demo></div>
+    <p id="message" role="status"></p>
+    <noscript>デモを利用するにはJavaScriptを有効にしてください。</noscript>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
