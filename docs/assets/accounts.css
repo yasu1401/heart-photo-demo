@@ -126,6 +126,8 @@ fieldset { border: 1px solid var(--line); border-radius: .65rem; margin: .5rem 0
   .header-session .session-identity { min-width: 0; }
   .entry-layout > * { min-width: 0; }
   .entry-layout .sign-in { width: 100%; max-width: none; }
+  .sign-in label { overflow-wrap: anywhere; }
+  .sign-in textarea { display: block; width: 100%; resize: vertical; }
   .demo-credentials { table-layout: fixed; }
   .demo-credentials th, .demo-credentials td { padding-inline: .35rem; white-space: normal; overflow-wrap: anywhere; }
   .demo-credentials thead th:first-child { width: 48%; }
@@ -136,6 +138,8 @@ fieldset { border: 1px solid var(--line); border-radius: .65rem; margin: .5rem 0
   .compact-photo-grid .card > p { margin-block: .3rem; }
   .compact-photo-grid .card > p:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .compact-photo-grid .photo-card-actions > :is(a, form) { font-size: .78rem; }
+  .compact-photo-grid .photo-card-actions :is(summary, a, button) { overflow-wrap: anywhere; }
+  .compact-photo-grid .photo-card-actions :is(a, button) { padding-inline: .35rem; }
   .photo-toolbar > label { min-width: 0; flex: 1 1 9rem; }
   .photo-pages button { min-height: 2.75rem; }
   main .management-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -145,6 +149,9 @@ fieldset { border: 1px solid var(--line); border-radius: .65rem; margin: .5rem 0
   .shoot-schedule-form input[type="datetime-local"] { display: block; width: 100%; }
   .shoot-times, .shoot-logistics { grid-template-columns: minmax(0, 1fr); }
   .invitation-result code { overflow-wrap: anywhere; }
+  .photo-preview-controls h2 { min-width: 0; }
+  #photo-preview > .photo-preview-controls:first-child { align-items: flex-start; }
+  #photo-preview-close { flex: none; }
 }
 @media (min-width: 760px) {
   .entry-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
@@ -181,11 +188,13 @@ main :is(section,div)[id] { scroll-margin-top:1rem; }
   .mobile-cards { display:block; min-width:0!important; width:100%; }
   .mobile-cards thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .mobile-cards tbody { display:grid; gap:.75rem; }
-  .mobile-cards tr { display:grid; border:1px solid var(--line); border-radius:.7rem; padding:.55rem .75rem; background:var(--surface); }
+  .mobile-cards tr { display:grid; grid-template-columns:minmax(0,1fr); border:1px solid var(--line); border-radius:.7rem; padding:.55rem .75rem; background:var(--surface); }
   .mobile-cards tr>th { grid-row:1; }
-  .mobile-cards :is(th,td) { display:block; border:0; padding:.34rem 0; white-space:normal; overflow-wrap:anywhere; }
+  .mobile-cards :is(th,td) { display:block; min-width:0; border:0; padding:.34rem 0; white-space:normal; overflow-wrap:anywhere; }
   .mobile-cards td[data-label] { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:.5rem; text-align:left; }
   .mobile-cards td[data-label]::before { content:attr(data-label); font-size:.84rem; font-weight:650; color:var(--rose-dark); }
+  .mobile-cards td :is(form, details) { min-width:0; }
+  .workflow-table.mobile-cards td:is([data-label="撮影条件・連絡事項"], [data-label]:has(form, details)) { grid-template-columns:minmax(0,1fr); }
 }
 .facility-guide { padding:1rem; border:1px solid var(--line); border-radius:.9rem; background:var(--surface); }
 .facility-guide h3 { margin-top:0; }
