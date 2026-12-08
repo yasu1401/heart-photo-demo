@@ -202,3 +202,17 @@ progress { display:block; width:min(100%,30rem); height:.75rem; margin-bottom:1r
   .album-jump { float:none; display:flex; justify-content:flex-end; }
   .album-jump .button { box-shadow:0 .15rem .8rem #58314426; }
 }
+
+.tax-plan { line-height:1.7; overflow-wrap:anywhere }
+.tax-plan h3 { border-top:1px solid var(--line); padding-top:1.3rem; margin-top:2rem }
+.tax-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; margin:1rem 0 }
+.tax-grid > div { padding:.85rem 1rem; border-radius:.8rem; background:#f4f7f7 }
+.tax-grid strong,.tax-plan small { display:block }
+.tax-grid strong { font-size:1.25rem; font-variant-numeric:tabular-nums }
+.tax-plan small { color:#55535b; font-weight:400; line-height:1.55 }
+.tax-plan label { display:flex; flex-direction:column; gap:.35rem; min-width:0; font-weight:600 }
+.tax-plan input,.tax-plan select { box-sizing:border-box; width:100%; min-width:0; min-height:44px; font-size:16px }
+.tax-plan fieldset { min-inline-size:0; margin:1rem 0; border:1px solid var(--line); border-radius:1rem }
+.tax-plan #forecast > div:nth-last-child(-n+2) { background:var(--rose-pale); color:var(--rose-dark) }
+.tax-plan button { margin:.3rem 0; max-width:100% }
+@media print { body:has(.tax-plan) :is(header,nav,button,.public-preview-note) {display:none} .tax-grid > * {break-inside:avoid} }

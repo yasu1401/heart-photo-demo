@@ -47,3 +47,4 @@ for (const list of document.querySelectorAll('[data-participant-list]')) {
   list.querySelector('[data-participant-pages]').hidden = false;
   render();
 }
+
