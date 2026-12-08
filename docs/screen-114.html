@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="./assets/preview.css"><title>確定申告 | Heart Photo（ハートフォト）</title><link rel="stylesheet" href="./assets/style.css"><link rel="stylesheet" href="./assets/accounts.css"><link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/heart-photo-favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="./assets/brand/heart-photo-touch.png"><header><div class="brand-group"><strong class="brand"><img src="./assets/brand/heart-photo-logo.png" alt="Heart Photo（ハートフォト）" width="720" height="240"></strong><small class="demo-label">開発用・架空データ</small></div><div class="header-session"><div class="session-identity"><strong>管理者</strong><span>ログインID <code>staff</code></span></div><form action="#" data-preview-action="/logout" method="post"><button>ログアウト</button></form></div></header><main data-preview-user="staff"><p class="notice public-preview-note">公開デモ・架空データ。疑似購入はこのブラウザに保存されます。実名や実写真は入力しないでください。</p><nav class="management-nav" aria-label="管理者メニュー"><a id="account-exchange" href="#" data-preview-route="/operations/exchange">写真・配布管理</a><a id="account-photographers" href="#" data-preview-route="/operations/photographers">カメラマン管理</a><a id="account-recruitment" href="#" data-preview-route="/operations/photographers/recruitment">カメラマン募集</a><a id="account-offer" href="#" data-preview-route="/operations/offer">販売設定</a><a id="account-settings" href="#" data-preview-route="/operations/settings">施設行事設定</a><a id="account-business" href="#" data-preview-route="/operations?year=2025&amp;example=1">運営収支</a><a id="account-tax" href="#" data-preview-route="/operations/tax?year=2025&amp;example=1" aria-current="page">確定申告</a></nav><p class="management-intro">運営収支から売上・経費を取り込み、事業所得と年間の所得税を試算します。</p><h1 class="visually-hidden">確定申告</h1><section class="tax-plan" data-example="true" data-owner="4" data-year="2025" data-period-requested="false">
+ <h2>令和7年分（2025年1月〜12月）｜確定申告の準備</h2>
+ <form method="get" action="#" data-preview-action="/operations/tax" class="controls">
+ <label>年分<select name="year"><option value="2026" >令和8年分（2026年1月〜12月）</option><option value="2025" selected>令和7年分（2025年1月〜12月）</option></select></label>
+ <input type="hidden" name="example" value="1">
+ <input type="hidden" name="month" value="12"><button>選択して表示</button></form>
+ <p>架空の半年分を使っています。 <a href="#" data-preview-route="/operations?year=2025&amp;example=1">運営収支を確認</a>　<a href="#" data-preview-route="/operations/tax?year=2025">登録分に戻る</a></p>
+ <p>個人事業主向けの概算です。架空の金額だけでお試しください。金額は円単位、空欄は0円です。</p>
+ <div id="tax-fields">
+ <label>実績の集計期間<select name="month"><option value="1" data-sales="19000" data-expenses="33266" data-camera="14000" >1月〜1月</option><option value="2" data-sales="91000" data-expenses="74587" data-camera="47000" >1月〜2月</option><option value="3" data-sales="232000" data-expenses="123323" data-camera="85000" >1月〜3月</option><option value="4" data-sales="258000" data-expenses="143923" data-camera="100000" >1月〜4月</option><option value="5" data-sales="333300" data-expenses="169859" data-camera="118000" >1月〜5月</option><option value="6" data-sales="429700" data-expenses="233373" data-camera="169000" selected>1月〜6月</option></select></label>
+ <div id="actual" class="tax-grid"></div>
+ <p>売上は入金前の請求を含みます。経費には外部カメラマン報酬を含みます。事業主本人の給与・生活費は経費に含めません。</p>
+ <div class="tax-grid">
+ <label>集計期間の経費から除く額<input type="number" name="exclude" min="0" max="999999999" step="1" value="0"><small>機材の購入額など、下で別に計算する費用が計上済みならその分を除きます。</small></label>
+ <label>その他の事業売上（年額）<input type="number" name="extra" min="0" max="999999999" step="1" value="0"><small>運営収支にない撮影料など。銀行入金と売上を重複して足さないでください。</small></label>
+ <label>追加する必要経費（年額）<input type="number" name="costs" min="0" max="999999999" step="1" value="0"><small>未計上のサーバー代や交通費など。私用分を除き、領収書を保存してください。</small></label>
+ </div>
+ <h3>機材・パソコン・車の減価償却</h3>
+ <p>新品を購入してそのまま業務に使い、年末まで保有する場合の定額法です。使用開始月を含めて月割りし、1円を残します。中古・私用からの転用・売却・少額資産の特例は別途確認してください。</p>
+ <div id="assets"></div><button type="button" id="add-asset">＋ 資産を追加</button>
+ <template id="asset-template"><fieldset><legend>資産</legend><div class="tax-grid">
+ <label>種類・耐用年数<select name="rate"><option value="200">カメラ 5年（0.200）</option><option value="computer" data-rate="250">パソコン（サーバー用を除く） 4年（0.250）</option><option value="167">普通乗用車 6年（0.167）</option><option value="250">軽乗用車 4年（0.250）</option></select><small>一般用の例です。機器の用途・車種を確認してください。</small></label>
+ <label>取得価額<input type="number" name="cost" min="0" max="999999999" step="1" value="0"><small>私用分を引く前の取得価額。ローンの月払い額は使いません。</small></label>
+ <label>使用開始月<input type="month" name="start" min="2008-01" max="2025-12" placeholder="2025-04"><small>購入日と異なる場合は仕事で使い始めた月。</small></label>
+ <label>事業使用割合（%）<input type="number" name="share" min="0" max="100" step="0.1" value="0"><small>走行記録や使用日数で説明できる割合。業務専用なら100。</small></label>
+ <label>年初未償却残高<input type="number" name="balance" min="0" max="999999999" step="1" value="0"><small>前年以前から使う場合のみ、前年末の償却明細から転記。</small></label>
+ </div><p class="asset-result"></p><button type="button" class="remove-asset">この資産を外す</button></fieldset></template>
+ <h3>自宅兼事務所の経費</h3>
+ <p>賃貸は家賃のうち業務分を計算します。持ち家は家賃欄を0円にし、下の持ち家用の欄を使います。住宅ローン控除との関係も確認してください。土地代や住宅ローン元本は含めません。</p>
+ <div class="tax-grid">
+ <label>賃貸の家賃（年額）<input type="number" name="rent" min="0" max="999999999" step="1" value="0"><small>年間の家賃総額。月10万円を12か月なら120万円。</small></label>
+ <label>持ち家｜建物の年間償却額<input type="number" name="building" min="0" max="999999999" step="1" value="0"><small>建物のみの按分前の金額。構造・築年数・転用時期を確認し、償却明細から転記。</small></label>
+ <label>持ち家｜固定資産税（年額）<input type="number" name="property" min="0" max="999999999" step="1" value="0"><small>対象の自宅にかかる年間税額。納税通知書を確認してください。</small></label>
+ <label>持ち家｜借入利息（年額）<input type="number" name="interest" min="0" max="999999999" step="1" value="0"><small>返済予定表の利息分のみ。元本返済分は対象外です。</small></label>
+ <label>家賃・持ち家費用の事業割合（%）<input type="number" name="area" min="0" max="100" step="0.1" value="0"><small>例：専用の仕事部屋12㎡ ÷ 全体60㎡なら20%。兼用なら使用時間も考慮。</small></label>
+ <label>電気・通信費など（年額）<input type="number" name="utilities" min="0" max="999999999" step="1" value="0"><small>同じ割合で分けられる費用の合計。</small></label>
+ <label>電気・通信費の事業割合（%）<input type="number" name="use" min="0" max="100" step="0.1" value="0"><small>使用時間や利用明細などの根拠を残してください。</small></label>
+ </div>
+ <h3>その他の所得と控除</h3>
+ <div class="tax-grid">
+ <label>青色申告特別控除<select name="blue"><option value="0">適用なし</option><option value="100000">10万円</option><option value="550000">55万円</option><option value="650000">65万円</option></select><small>青色申告の承認が前提。55万円は複式簿記・貸借対照表・期限内申告等、65万円はさらにe-Tax等の要件があります。利益が上限です。</small></label>
+ <label>給与などの所得（年額）<input type="number" name="other" min="0" max="999999999" step="1" value="0"><small>源泉徴収票の給与所得控除後の金額など、総合課税の所得を入力。額面給与は使いません。</small></label>
+ <label>社会保険料控除（年額）<input type="number" name="social" min="0" max="999999999" step="1" value="0"><small>国民年金・健康保険料など実際に負担する額。給与天引き分も含めます。</small></label>
+ <label>その他の所得控除（年額）<input type="number" name="deductions" min="0" max="999999999" step="1" value="0"><small>扶養・生命保険料・医療費などの控除額。支払額そのものや基礎控除は含めません。</small></label>
+ <label>源泉徴収税額（年額）<input type="number" name="withheld" min="0" max="999999999" step="1" value="0"><small>給与や撮影報酬から差し引かれた所得税等。経費には含めません。</small></label>
+ </div></div>
+ <h3>12月末の見込み</h3><p>運営収支の売上と除外後の経費だけを月平均 × 12で換算します。6月までなら2倍です。年額入力や減価償却は一度だけ反映します。繁忙期や開業時期による偏りにご注意ください。</p>
+ <div id="forecast" class="tax-grid" aria-live="polite"></div>
+ <p>国内居住者向け。事業の赤字は他の所得と通算できる前提です。税額控除、予定納税、分離課税、繰越損失、住民税、事業税、消費税は対象外です。申告書の作成・送信は行いません。</p>
+ <button id="save-tax" type="button">このブラウザに下書き保存</button> <button id="print-tax" type="button">印刷・PDF保存</button>
+ <p id="draft-status" role="status">保存はこの端末の同じブラウザ内だけです。共有端末では保存しないでください。</p>
+ <p>国税庁で確認　<a target="_blank" rel="noopener" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2106.htm">減価償却</a>　<a target="_blank" rel="noopener" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm">必要経費</a>　<a target="_blank" rel="noopener" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm">青色申告</a>　<a target="_blank" rel="noopener" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm">基礎控除</a>　<a target="_blank" rel="noopener" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm">税率</a></p>
+ </section></main><script type="module" src="./assets/tax.mjs"></script><script type="module" src="./assets/preview.mjs"></script></html>

@@ -217,29 +217,42 @@ export function summarizeParticipantPhotos(members, photos) {
   return {byPerson, untagged, sharedBonus};
 }
 
-// 令和8年分・居住者。通常の定額法で年末まで保有する資産。
-export function depreciation2026({cost,start,rate,share,balance}) {
+export const supportedTaxYears = [2025,2026];
+
+export function selectedTaxYear(requested) {
+ const year = Number(requested);
+ return supportedTaxYears.includes(year) ? year : supportedTaxYears.at(-1);
+}
+
+// 通常の定額法で申告年の年末まで保有する資産。
+export function annualDepreciation({cost,start,rate,share,balance},year) {
  if (!cost) return 0;
- if (!/^20(0[8-9]|1\d|2[0-6])-(0[1-9]|1[0-2])$/.test(start)) throw Error('使用開始月を確認してください。');
- const prior=start<'2026-01';
+ if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(start)||start<'2008-01'||start>year+'-12') throw Error('使用開始月を確認してください。');
+ const prior=start<year+'-01';
  if (prior&&(!balance||balance>cost)) throw Error('前年からの資産は取得価額以下の年初未償却残高を入力してください。');
  const months=prior?12:13-Number(start.slice(5));
  const annual=Math.min((prior?balance:cost)-1,Math.ceil(cost*rate*months/12000));
  return Math.round(annual*share/100);
 }
 
-export function forecast2026({sales,expenses},v,assets) {
+const basicDeductionBands = {
+ 2025:[[1320000,950000],[3360000,880000],[4890000,680000],[6550000,630000],[23500000,580000]],
+ 2026:[[4890000,1040000],[6550000,670000],[23500000,620000]],
+};
+const upperIncomeBands = [[24000000,480000],[24500000,320000],[25000000,160000],[Infinity,0]];
+
+export function forecastIncomeTax({sales,expenses},v,assets,year) {
+ if (!supportedTaxYears.includes(year)) throw Error('税額を試算できる年分を選択してください。');
  const revenue=Math.round(sales*12/v.month)+v.extra;
  const running=Math.round((expenses-v.exclude)*12/v.month);
- const depreciation=assets.reduce((sum,item)=>sum+depreciation2026(item),0);
+ const depreciation=assets.reduce((sum,item)=>sum+annualDepreciation(item,year),0);
  const owned=(v.building??0)+(v.property??0)+(v.interest??0);
  if(v.rent&&owned) throw Error('同じ自宅の賃貸費用と持ち家費用はどちらか一方を入力してください。');
  const office=Math.round((v.rent+owned)*v.area/100)+Math.round(v.utilities*v.use/100);
  const profit=revenue-running-depreciation-office-v.costs;
  const blue=Math.min(Math.max(0,profit),v.blue);
  const income=profit-blue+v.other;
- const basic=income<=4890000?1040000:income<=6550000?670000:income<=23500000?620000:
-  income<=24000000?480000:income<=24500000?320000:income<=25000000?160000:0;
+ const [,basic]=[...basicDeductionBands[year],...upperIncomeBands].find(([limit])=>income<=limit);
  const taxable=Math.max(0,Math.floor((income-basic-v.social-v.deductions)/1000)*1000);
  const [,percent,offset]=[[1950000,5,0],[3300000,10,97500],[6950000,20,427500],
   [9000000,23,636000],[18000000,33,1536000],[40000000,40,2796000],[Infinity,45,4796000]]

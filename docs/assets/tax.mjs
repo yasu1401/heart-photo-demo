@@ -1,10 +1,15 @@
-import {forecast2026,depreciation2026} from './domain.mjs';
+import {forecastIncomeTax,annualDepreciation} from './domain.mjs';
 const $=s=>document.querySelector(s);
 const fields=$('#tax-fields');
 const assets=$('#assets');
 const money=n=>n.toLocaleString('ja-JP')+'円';
 const cards=rows=>rows.map(([label,n])=>'<div><small>'+label+'</small><strong>'+money(n)+'</strong></div>').join('');
-const key='heart-tax-2026:'+$('.tax-plan').dataset.owner+':'+$('.tax-plan').dataset.example;
+const {year,owner,example,periodRequested}=$('.tax-plan').dataset;
+const key='heart-tax-'+year+':'+owner+':'+example;
+const period=fields.querySelector('[name=month]');
+const requestedMonth=new URLSearchParams(location.search).get('month');
+if ([...period.options].some(option=>option.value===requestedMonth))period.value=requestedMonth;
+const initialMonth=period.value;
 function values(root){
  return Object.fromEntries([...root.querySelectorAll('[name]')].filter(el=>root!==fields||!assets.contains(el)).map(el=>[el.name,['start','rate'].includes(el.name)?el.value:Number(el.value)]));
 }
@@ -20,7 +25,7 @@ function add(item={}){
 const snapshot=()=>({inputs:values(fields),items:[...assets.children].map(values)});
 function update(){
  const {inputs:v,items}=snapshot();
- const {sales,expenses,camera}=$('[name=month]').selectedOptions[0].dataset;
+ const {sales,expenses,camera}=period.selectedOptions[0].dataset;
  $('#actual').innerHTML=cards([['累計売上',+sales],['累計経費',+expenses],['うちカメラマン報酬',+camera]]);
  for(const el of assets.querySelectorAll('.asset-result'))el.textContent='';
  try{
@@ -31,10 +36,10 @@ function update(){
    return {...item,rate:Number(selected.dataset.rate??selected.value)};
   });
   assetsForCalculation.forEach((item,i)=>{
-   const amount=depreciation2026(item);
+   const amount=annualDepreciation(item,Number(year));
    assets.children[i].querySelector('.asset-result').textContent='今年の事業分 '+money(amount)+(item.cost&&!item.share?'（事業使用割合が0%です）':'');
   });
-  const f=forecast2026({sales:+sales,expenses:+expenses},v,assetsForCalculation);
+  const f=forecastIncomeTax({sales:+sales,expenses:+expenses},v,assetsForCalculation,Number(year));
   $('#forecast').innerHTML=cards([['年間売上',f.revenue],['運営経費（除外後）',f.running],['追加経費',v.costs],['減価償却費',f.depreciation],['自宅の事業分',f.office],['事業利益（控除前）',f.profit],['青色申告特別控除',f.blue],['合計所得',f.income],['基礎控除',f.basic],['課税所得',f.taxable],['所得税',f.tax],['復興特別所得税',f.reconstruction],['年間の所得税等',f.total],[f.due<0?'還付見込み':'源泉徴収後の納付見込み',Math.abs(f.due)]]);
   return true;
  }catch(e){$('#forecast').textContent=e.message;return false}
@@ -43,7 +48,7 @@ try{
  const draft=JSON.parse(localStorage.getItem(key));
  if(draft){
   fill(fields,draft.inputs);
-  if(!$('[name=month]').value)$('[name=month]').selectedIndex=$('[name=month]').options.length-1;
+  if(periodRequested==='true'||requestedMonth||!period.value)period.value=initialMonth;
   draft.items.forEach(add);
   $('#draft-status').textContent='このブラウザの下書きを復元し、売上・経費を再集計しました。';
  }else add();

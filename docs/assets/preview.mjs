@@ -32,6 +32,18 @@ function routeFile(path) {
   const login=params.get('demo');
   const example=params.get('example');
   const camera=params.get('account');
+  if(base==='/operations'||base==='/operations/tax'){
+    const year=params.get('year');
+    const month=params.get('month');
+    const query=new URLSearchParams();
+    if(year)query.set('year',year);
+    if(example)query.set('example','1');
+    if(base==='/operations'&&month?.startsWith(year+'-'))query.set('month',month);
+    const file=map[base+(query.size?'?'+query:'')];
+    if(!file)return null;
+    const taxPeriod=base==='/operations/tax'&&/^([1-9]|1[0-2])$/.test(month)?'?month='+month:'';
+    return './'+file+taxPeriod+url.hash;
+  }
   const selected= base==='/family/checkout'&&event&&kind?'?event='+event+'&kind='+kind:
     login?'?demo='+login:event?'?event='+event:facility?'?facility='+facility:camera?'?account='+camera:example?'?example=1':'';
   const file=map[base+selected];
