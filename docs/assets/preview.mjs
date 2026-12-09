@@ -32,7 +32,7 @@ function routeFile(path) {
   const login=params.get('demo');
   const example=params.get('example');
   const camera=params.get('account');
-  if(base==='/operations'||base==='/operations/tax'){
+  if(!login&&(base==='/operations'||base==='/operations/tax')){
     const year=params.get('year');
     const month=params.get('month');
     const query=new URLSearchParams();
